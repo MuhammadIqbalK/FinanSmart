@@ -1,135 +1,265 @@
-# Turborepo starter
+# FinanSmart AI - AI Financial Projection System
 
-This Turborepo starter is maintained by the Turborepo core team.
+FinanSmart AI adalah platform berbasis web yang memanfaatkan kecerdasan buatan untuk memberikan proyeksi keuangan jangka panjang, analisis mendalam, dan edukasi finansial bagi masyarakat Indonesia berpenghasilan rendah hingga menengah.
 
-## Using this example
+## 🚀 Features
 
-Run the following command:
+### Core Features (MVP)
+- ✅ **User Authentication** - Register, login, dan profile management
+- ✅ **Financial Dashboard** - Overview keuangan dengan AI insights
+- ✅ **Income & Expense Tracking** - Input dan tracking pemasukan/pengeluaran
+- ✅ **AI Chatbot** - Konsultasi finansial dengan AI assistant
+- ✅ **Goal Setting & Tracking** - Set dan track financial goals
+- ✅ **PWA Mobile-First** - Progressive Web App dengan offline support
+- ✅ **Push Notifications** - Real-time notifications dan reminders
+- ✅ **Offline Functionality** - Bekerja tanpa koneksi internet
+- 🔄 **Financial Projection** - Proyeksi keuangan jangka panjang (Coming Soon)
+- 🔄 **Educational Content** - Blog edukasi finansial (Coming Soon)
+- 🔄 **Telegram Integration** - Notifikasi via Telegram Bot (Coming Soon)
 
-```sh
-npx create-turbo@latest
-```
+## 🛠️ Tech Stack
 
-## What's inside?
+### Frontend
+- **Framework:** Next.js 14+ dengan React 18
+- **Styling:** Tailwind CSS
+- **State Management:** Zustand
+- **Data Fetching:** TanStack Query
+- **Charts:** Recharts
+- **Language:** TypeScript
 
-This Turborepo includes the following packages/apps:
+### Backend
+- **Framework:** Node.js dengan Express.js
+- **Database:** PostgreSQL dengan Prisma ORM
+- **Authentication:** JWT dengan bcryptjs
+- **Validation:** Zod
+- **Job Queue:** BullMQ dengan Redis
 
-### Apps and Packages
+### Infrastructure
+- **Monorepo:** Turborepo
+- **Package Manager:** npm
+- **Database:** PostgreSQL
+- **Cache:** Redis
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 📁 Project Structure
 
 ```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+finansmart-ai/
+├── apps/
+│   ├── web/                 # Next.js frontend
+│   │   ├── app/            # App router pages
+│   │   ├── components/     # React components
+│   │   └── package.json
+│   ├── api/                # Express.js backend
+│   │   ├── src/
+│   │   │   ├── controllers/
+│   │   │   ├── middleware/
+│   │   │   ├── routes/
+│   │   │   └── services/
+│   │   └── package.json
+│   └── scraper/           # Web scraping service
+│       ├── src/
+│       └── package.json
+├── packages/
+│   ├── database/          # Prisma schema & client
+│   ├── types/            # Shared TypeScript types
+│   ├── utils/            # Shared utilities
+│   └── eslint-config/    # Shared ESLint configs
+├── turbo.json
+└── package.json
 ```
 
-### Develop
+## 🚀 Getting Started
 
-To develop all apps and packages, run the following command:
+### Prerequisites
+- Node.js 18+
+- PostgreSQL 15+
+- Redis (optional, for job queues)
 
-```
-cd my-turborepo
+### Installation
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+1. **Clone repository**
+```bash
+git clone <repository-url>
+cd FinanSmart
 ```
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+2. **Install dependencies**
+```bash
+npm install
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+3. **Setup environment variables**
+```bash
+# Copy environment template
+cp apps/api/env.example apps/api/.env
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+# Edit apps/api/.env with your configuration
+DATABASE_URL="postgresql://username:password@localhost:5432/finansmart"
+JWT_SECRET="your-super-secret-jwt-key-change-this-in-production"
+PORT=3001
+REDIS_URL="redis://localhost:6379"
 ```
 
-## Useful Links
+4. **Setup database**
+```bash
+# Generate Prisma client
+cd packages/database
+npx prisma generate
 
-Learn more about the power of Turborepo:
+# Run database migrations
+npx prisma db push
+```
 
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+5. **Start development servers**
+```bash
+# Start all services
+npm run dev
+
+# Or start individually:
+# Frontend (port 3000)
+cd apps/web && npm run dev
+
+# Backend API (port 3001)
+cd apps/api && npm run dev
+
+# Scraper service
+cd apps/scraper && npm start
+```
+
+## 📱 PWA Mobile-First Features
+
+### Progressive Web App (PWA)
+- ✅ **Installable** - Install di home screen seperti native app
+- ✅ **Offline Support** - Bekerja tanpa koneksi internet
+- ✅ **Push Notifications** - Real-time notifications
+- ✅ **Background Sync** - Sinkronisasi data saat online
+- ✅ **App-like Experience** - Full-screen mode tanpa browser UI
+- ✅ **Fast Loading** - Service worker caching untuk performa optimal
+
+### Mobile Optimizations
+- ✅ **Touch-Friendly UI** - Minimal 44px touch targets
+- ✅ **Bottom Navigation** - Easy thumb access
+- ✅ **Swipe Gestures** - Natural mobile interactions
+- ✅ **Responsive Design** - Optimized untuk semua screen sizes
+- ✅ **Safe Area Support** - Support untuk notch dan rounded corners
+- ✅ **Haptic Feedback** - Visual feedback untuk interactions
+- ✅ **Dynamic Viewport** - Support untuk mobile browser UI changes
+
+### Offline Capabilities
+- ✅ **Cached Pages** - Akses halaman utama tanpa internet
+- ✅ **Offline Data Entry** - Input data saat offline, sync saat online
+- ✅ **Background Sync** - Otomatis sync saat koneksi tersedia
+- ✅ **Offline Indicators** - Visual feedback untuk status koneksi
+- ✅ **Graceful Degradation** - Fallback untuk fitur yang membutuhkan internet
+
+## 📱 Usage
+
+### 1. User Registration & Login
+- Visit `http://localhost:3000`
+- Register dengan email dan password
+- Login untuk mengakses dashboard
+
+### 2. Financial Dashboard
+- Overview keuangan bulanan
+- AI insights dan rekomendasi
+- Quick actions untuk input data
+
+### 3. Income & Expense Tracking
+- Click "Add Income" atau "Add Expense"
+- Input amount, category, date, dan notes
+- Support recurring transactions
+
+### 4. AI Chatbot
+- Click "Ask AI" untuk membuka chatbot
+- Tanyakan pertanyaan seputar keuangan
+- Dapatkan saran personal berdasarkan data Anda
+
+### 5. Goal Management
+- Click "Set Goal" untuk mengakses goals page
+- Create goals dengan templates atau custom
+- Track progress dan add savings
+
+### 6. PWA Installation
+- **Chrome/Edge:** Click install button di address bar
+- **Safari:** Tap Share → Add to Home Screen
+- **Mobile:** Install banner akan muncul otomatis
+- **Desktop:** Install prompt di browser toolbar
+
+### 7. Offline Usage
+- Aplikasi tetap berfungsi tanpa internet
+- Data input offline akan tersinkronisasi saat online
+- Push notifications tetap aktif
+- Background sync otomatis
+
+## 🔧 API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - User registration
+- `POST /api/auth/login` - User login
+- `GET /api/auth/profile` - Get user profile
+- `PUT /api/auth/profile` - Update user profile
+
+### Financial
+- `GET /api/financial/dashboard` - Get dashboard data
+- `POST /api/financial/income` - Add income record
+- `POST /api/financial/expense` - Add expense record
+- `GET /api/financial/transactions` - Get transaction history
+
+### Chatbot
+- `POST /api/chatbot/message` - Send message to AI
+- `GET /api/chatbot/history` - Get chat history
+
+### Goals
+- `POST /api/goals` - Create goal
+- `GET /api/goals` - Get user goals
+- `PUT /api/goals/:id` - Update goal
+- `DELETE /api/goals/:id` - Delete goal
+- `POST /api/goals/:id/savings` - Add savings to goal
+
+## 🗄️ Database Schema
+
+### Key Tables
+- **users** - User accounts dan profiles
+- **income_records** - Records pemasukan
+- **expense_records** - Records pengeluaran
+- **goals** - Financial goals
+- **chat_messages** - AI chatbot conversations
+- **articles** - Educational content
+- **telegram_integrations** - Telegram bot connections
+
+## 🔮 Roadmap
+
+### Phase 2 Features
+- [ ] Financial Projection Calculator
+- [ ] Educational Content System
+- [ ] Telegram Bot Integration
+- [ ] Investment Simulator
+- [ ] Debt Management Optimizer
+- [ ] Tax Calculator & Planner
+
+### Phase 3 Features
+- [ ] Family Financial Dashboard
+- [ ] Financial Document Vault
+- [ ] Mobile App (React Native)
+- [ ] Advanced AI Analytics
+- [ ] Social Features & Community
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 📞 Support
+
+For support, email support@finansmart.ai or join our Discord community.
+
+---
+
+**FinanSmart AI** - Empowering financial literacy through AI technology 🇮🇩

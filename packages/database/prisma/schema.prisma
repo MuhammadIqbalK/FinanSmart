@@ -1,0 +1,135 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                 String               @id @default(cuid())
+  email              String               @unique
+  phone              String?              @unique
+  password_hash      String
+  full_name          String?
+  date_of_birth      DateTime?
+  occupation         String?
+  income_range       String?
+  dependents         Int?
+  created_at         DateTime             @default(now())
+  updated_at         DateTime             @updatedAt
+  financial_profiles FinancialProfile[]
+  income_records     IncomeRecord[]
+  expense_records    ExpenseRecord[]
+  budgets            Budget[]
+  goals              Goal[]
+  projections        Projection[]
+  chat_messages      ChatMessage[]
+  telegram_integration TelegramIntegration?
+}
+
+model FinancialProfile {
+  id                String    @id @default(cuid())
+  user              User      @relation(fields: [user_id], references: [id])
+  user_id           String    @unique
+  current_assets    Float
+  current_liabilities Float
+  monthly_income    Float
+  monthly_expenses  Float
+  risk_tolerance    String
+  financial_goals   Json
+}
+
+model IncomeRecord {
+  id           String    @id @default(cuid())
+  user         User      @relation(fields: [user_id], references: [id])
+  user_id      String
+  amount       Float
+  category     String
+  date         DateTime
+  is_recurring Boolean   @default(false)
+  frequency    String?
+  notes        String?
+  created_at   DateTime  @default(now())
+}
+
+model ExpenseRecord {
+  id           String    @id @default(cuid())
+  user         User      @relation(fields: [user_id], references: [id])
+  user_id      String
+  amount       Float
+  category     String
+  date         DateTime
+  is_recurring Boolean   @default(false)
+  frequency    String?
+  notes        String?
+  created_at   DateTime  @default(now())
+}
+
+model Budget {
+  id              String   @id @default(cuid())
+  user            User     @relation(fields: [user_id], references: [id])
+  user_id         String
+  category        String
+  monthly_limit   Float
+  alert_threshold Float
+  created_at      DateTime @default(now())
+}
+
+model Goal {
+  id              String   @id @default(cuid())
+  user            User     @relation(fields: [user_id], references: [id])
+  user_id         String
+  goal_name       String
+  target_amount   Float
+  target_date     DateTime
+  current_savings Float
+  priority        String
+  status          String
+  created_at      DateTime @default(now())
+}
+
+model Projection {
+  id              String   @id @default(cuid())
+  user            User     @relation(fields: [user_id], references: [id])
+  user_id         String
+  scenario_type   String
+  timeframe_years Int
+  projected_data  Json
+  assumptions     Json
+  calculated_at   DateTime @default(now())
+}
+
+model ChatMessage {
+  id          String   @id @default(cuid())
+  user        User     @relation(fields: [user_id], references: [id])
+  user_id     String
+  session_id  String
+  role        String // "user" or "assistant"
+  message_text String
+  created_at  DateTime @default(now())
+}
+
+model Article {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  content      String
+  category     String
+  reading_time Int
+  published_at DateTime
+  author       String   @default("AI")
+  metadata     Json
+}
+
+model TelegramIntegration {
+  id                  String   @id @default(cuid())
+  user                User     @relation(fields: [user_id], references: [id])
+  user_id             String   @unique
+  telegram_user_id    String   @unique
+  chat_id             String
+  is_active           Boolean  @default(true)
+  notification_settings Json
+  connected_at        DateTime @default(now())
+}
